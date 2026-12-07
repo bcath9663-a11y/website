@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Projects | Built by our class</title>
+<meta name="description" content="Web projects made by our class with HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">{ }</span>Class Projects</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#stack">Stack</a>
+    <a href="#join">Join in</a>
+    <a class="pill" href="https://github.com/bcath9663-a11y" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">HTML · CSS · JavaScript</p>
+      <h1>We build it.<br>You play with it.</h1>
+      <p class="lead">Games, tools and interface pieces made and presented by our classmates. Roll the die, pick a project and read the code.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn ghost" href="https://github.com/bcath9663-a11y" target="_blank" rel="noopener">See the repo</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Projects</dt><dd id="count">7</dd></div>
+        <div><dt>Languages</dt><dd>3</dd></div>
+        <div><dt>Classmates</dt><dd>Many</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <button class="die" id="die" type="button" aria-label="Roll the die">
+        <span class="face" id="face" data-n="5"></span>
+      </button>
+      <p class="roll-note" id="rollNote" aria-live="polite">Tap the die. Your roll picks a project to look at.</p>
+    </div>
+  </section>
+
+  <section id="projects" class="block">
+    <div class="head">
+      <h2>The projects</h2>
+      <p>Each card opens the source code on GitHub.</p>
+    </div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Filter by type">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="Games" aria-pressed="false">Games</button>
+        <button type="button" data-f="Tools" aria-pressed="false">Tools</button>
+        <button type="button" data-f="UI" aria-pressed="false">UI pieces</button>
+        <button type="button" data-f="fav" aria-pressed="false">♥ Saved <span id="favCount">0</span></button>
+      </div>
+      <div class="right">
+        <label class="sort"><span class="sr">Sort projects</span>
+          <select id="sort"><option value="default">Sort: Featured</option><option value="az">Sort: A to Z</option><option value="za">Sort: Z to A</option></select>
+        </label>
+        <label class="search"><span class="sr">Search projects</span>
+          <input id="q" type="search" placeholder="Search  ( press / )" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <p class="results" id="results" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No projects match. Try a different word or clear the filter.</p>
+  </section>
+
+  <section id="stack" class="block">
+    <div class="head"><h2>What it's made of</h2></div>
+    <div class="stack">
+      <article class="s s1"><h3>HTML</h3><p>The structure. Headings, buttons and links that work with a keyboard and a screen reader.</p></article>
+      <article class="s s2"><h3>CSS</h3><p>The look. Layout, colour and motion that adapts from phone to desktop.</p></article>
+      <article class="s s3"><h3>JavaScript</h3><p>The behaviour. Scores, calculations, tabs and every click.</p></article>
+    </div>
+  </section>
+
+  <section id="join" class="block">
+    <div class="head"><h2>Add your project</h2><p>Four steps and your work is on the page.</p></div>
+    <ol class="steps">
+      <li><h3>Add your files</h3><p>Put your project in the repository.</p></li>
+      <li><h3>Credit your team</h3><p>Write the project name and every student's name.</p></li>
+      <li><h3>Describe it</h3><p>One short paragraph and the technologies you used.</p></li>
+      <li><h3>Show it off</h3><p>Add a screenshot or a live demo link.</p></li>
+    </ol>
+  </section>
+</main>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="m-art" id="mArt" aria-hidden="true"></div>
+  <div class="m-body">
+    <span class="tag" id="mTag"></span>
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <p class="by" id="mBy"></p>
+    <dl class="m-meta"><div><dt>Built with</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>Repository</dt><dd id="mRepo"></dd></div></dl>
+    <div class="m-actions">
+      <a class="btn primary" id="mLink" target="_blank" rel="noopener">Open source code</a>
+      <button class="btn ghost" id="mCopy" type="button">Copy clone command</button>
+      <button class="btn ghost" id="mFav" type="button" aria-pressed="false">♡ Save</button>
+    </div>
+    <div class="m-nav"><button type="button" id="mPrev">Previous</button><button type="button" id="mNext">Next</button><button type="button" id="mClose">Close</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p><strong>Learn. Build. Share. Grow.</strong></p>
+  <p>All projects belong to their creators. Please credit the authors when you use their work.</p>
+  <p><a href="https://github.com/bcath9663-a11y" target="_blank" rel="noopener">github.com/bcath9663-a11y</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
