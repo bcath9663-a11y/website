@@ -17,6 +17,7 @@
   <a class="brand" href="#top"><span class="mark" aria-hidden="true">{ }</span>Class Projects</a>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
+    <a href="#articles">Articles</a>
     <a href="#stack">Stack</a>
     <a href="#join">Join in</a>
     <a class="pill" href="https://github.com/bcath9663-a11y" target="_blank" rel="noopener">GitHub</a>
@@ -73,6 +74,12 @@
     <p class="results" id="results" aria-live="polite"></p>
     <ul class="grid" id="grid"></ul>
     <p class="empty" id="empty" hidden>No projects match. Try a different word or clear the filter.</p>
+
+    <div class="sub" id="articles">
+      <h3>Articles</h3>
+      <p>Seven short reads on modern web development, each with a project idea. Open one to read it.</p>
+    </div>
+    <ul class="grid arts" id="arts"></ul>
   </section>
 
   <section id="stack" class="block">
@@ -109,6 +116,20 @@
       <button class="btn ghost" id="mFav" type="button" aria-pressed="false">♡ Save</button>
     </div>
     <div class="m-nav"><button type="button" id="mPrev">Previous</button><button type="button" id="mNext">Next</button><button type="button" id="mClose">Close</button></div>
+  </div>
+</dialog>
+<dialog id="aModal" aria-labelledby="aTitle">
+  <div class="m-art" id="aArt" aria-hidden="true"></div>
+  <div class="m-body">
+    <span class="tag" id="aTag"></span>
+    <h3 id="aTitle"></h3>
+    <p class="meta-line" id="aMeta"></p>
+    <div id="aBody" class="a-body"></div>
+    <h4>Project idea</h4>
+    <p id="aIdea" class="idea"></p>
+    <h4>Key points</h4>
+    <ul id="aPoints" class="points"></ul>
+    <div class="m-nav"><button type="button" id="aPrev">Previous</button><button type="button" id="aNext">Next</button><button type="button" id="aClose">Close</button></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
